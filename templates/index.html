@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Weather App</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1><i class="fa-solid fa-cloud-sun"></i> Weather App</h1>
+
+    <!-- Search Form -->
+    <form method="POST" onsubmit="showLoader()">
+        <input type="text" name="city" placeholder="Enter city name..." required>
+        <button type="submit">
+            <i class="fa-solid fa-magnifying-glass"></i> Search
+        </button>
+    </form>
+
+    <!-- Loading Animation -->
+    <div id="loader" class="loader"></div>
+
+    <!-- Error Message -->
+    {% if error %}
+        <div class="error">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            {{ error }}
+        </div>
+    {% endif %}
+
+    <!-- Weather Result -->
+    {% if weather %}
+    <div class="weather-box">
+
+        <h2>{{ weather.city }}</h2>
+
+        <!-- Weather Icon -->
+        <img src="https://openweathermap.org/img/wn/{{ weather.icon }}@2x.png"
+             alt="Weather Icon">
+
+        <p>
+            <i class="fa-solid fa-temperature-high"></i>
+            <strong>{{ weather.temperature }}°C</strong>
+        </p>
+
+        <p>
+            <i class="fa-solid fa-cloud"></i>
+            {{ weather.description }}
+        </p>
+
+        <p>
+            <i class="fa-solid fa-droplet"></i>
+            Humidity: {{ weather.humidity }}%
+        </p>
+
+    </div>
+    {% endif %}
+
+</div>
+{% if forecast %}
+<div class="forecast">
+    <h3>5-Day Forecast</h3>
+    <div class="forecast-container">
+        {% for day in forecast %}
+        <div class="forecast-card">
+            <p>{{ day.date }}</p>
+            <img src="https://openweathermap.org/img/wn/{{ day.icon }}@2x.png">
+            <p>{{ day.temp }}°C</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+<script>
+function showLoader() {
+    document.getElementById("loader").style.display = "block";
+}
+</script>
+
+</body>
+</html>
